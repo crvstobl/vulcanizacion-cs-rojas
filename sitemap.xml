@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- DOMINIO PENDIENTE: un sitemap exige direcciones absolutas. Al tener el dominio definitivo, reemplazar {{DOMINIO}} y
+     mover las 4 entradas fuera de este comentario, dentro de <urlset>. 404.html no se incluye (página de error, noindex).
+  <url><loc>https://{{DOMINIO}}/</loc></url>
+  <url><loc>https://{{DOMINIO}}/servicios.html</loc></url>
+  <url><loc>https://{{DOMINIO}}/nosotros.html</loc></url>
+  <url><loc>https://{{DOMINIO}}/contacto.html</loc></url>
+-->
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+</urlset>
