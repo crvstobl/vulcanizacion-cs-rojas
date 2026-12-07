@@ -197,24 +197,31 @@
           </section>
         </div>
       </div>
-      <!-- Carrusel de entradas (una foto por dirección; cada una indica su dirección). Comportamiento en assets/script.js
+      <!-- Carrusel de entradas (cada foto indica su dirección). Ronda 8: se agregó la foto del portón ABIERTO de
+           Av. Rodrigo de Araya 2773 como segunda foto; la del portón amarillo cerrado (foto-porton) sigue primera, intacta.
+           Al elegir una dirección en el selector se muestra la PRIMERA foto de esa dirección. Comportamiento en assets/script.js
            ("Carruseles"): botones, "1 de 2", flechas del teclado, avance lento (9 s) con botón de pausa; se detiene con el cursor
            o el foco y no avanza con prefers-reduced-motion. Al elegir una dirección en el selector muestra su entrada.
            Sin JavaScript la tira se desliza con el dedo o el scroll. -->
       <div class="hero__visual carousel carousel--hero" data-carousel data-autoplay="9000" role="region" aria-roledescription="carrusel" aria-label="Entradas de los talleres">
         <ul class="carousel__track">
-          <li class="carousel__slide" role="group" aria-roledescription="foto" aria-label="1 de 2: Av. Rodrigo de Araya 2773" data-branch="rodrigo-de-araya-2773">
+          <li class="carousel__slide" role="group" aria-roledescription="foto" aria-label="1 de 3: Av. Rodrigo de Araya 2773" data-branch="rodrigo-de-araya-2773">
             <figure><picture><source srcset="assets/foto-porton.webp" type="image/webp"><img src="assets/foto-porton.jpg" alt="Portón amarillo con el número 2773, entrada del taller de Av. Rodrigo de Araya 2773" width="1272" height="642" decoding="async"></picture>
               <figcaption class="carousel__caption"><span class="carousel__caption-main">Av. Rodrigo de Araya 2773</span><span class="carousel__caption-sub">Portón amarillo · Macul</span></figcaption></figure>
           </li>
-          <li class="carousel__slide" role="group" aria-roledescription="foto" aria-label="2 de 2: Obispo Arturo Espinoza Campos 3296" data-branch="obispo-arturo-espinoza-campos-3296">
+          <!-- Ronda 8: foto nueva del jefe (portón abierto), patentes difuminadas. Versión liviana de 640 px para celular. -->
+          <li class="carousel__slide" role="group" aria-roledescription="foto" aria-label="2 de 3: Av. Rodrigo de Araya 2773, portón abierto" data-branch="rodrigo-de-araya-2773">
+            <figure><picture><source srcset="assets/foto-rodrigo-entrada-abierta-640.webp 640w, assets/foto-rodrigo-entrada-abierta.webp 960w" sizes="(max-width: 600px) 100vw, 560px" type="image/webp"><img src="assets/foto-rodrigo-entrada-abierta.jpg" srcset="assets/foto-rodrigo-entrada-abierta-640.jpg 640w, assets/foto-rodrigo-entrada-abierta.jpg 960w" sizes="(max-width: 600px) 100vw, 560px" alt="Portón amarillo abierto con el número 2773 y autos en el patio, entrada del taller de Av. Rodrigo de Araya 2773" width="960" height="720" loading="lazy" decoding="async"></picture>
+              <figcaption class="carousel__caption"><span class="carousel__caption-main">Av. Rodrigo de Araya 2773</span><span class="carousel__caption-sub">Portón abierto · Macul</span></figcaption></figure>
+          </li>
+          <li class="carousel__slide" role="group" aria-roledescription="foto" aria-label="3 de 3: Obispo Arturo Espinoza Campos 3296" data-branch="obispo-arturo-espinoza-campos-3296">
             <figure><picture><source srcset="assets/foto-obispo-entrada.webp" type="image/webp"><img src="assets/foto-obispo-entrada.jpg" alt="Entrada del taller con el letrero Vulcanización CS-Rojas y el número 3296, Obispo Arturo Espinoza Campos 3296" width="1400" height="1050" loading="lazy" decoding="async"></picture>
               <figcaption class="carousel__caption"><span class="carousel__caption-main">Obispo Arturo Espinoza Campos 3296</span><span class="carousel__caption-sub">Letrero CS-Rojas · Macul</span></figcaption></figure>
           </li>
         </ul>
         <div class="carousel__controls" hidden>
           <button type="button" class="carousel__btn" data-carousel-prev aria-label="Foto anterior"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
-          <p class="carousel__status"><span data-carousel-current>1</span> de <span data-carousel-total>2</span></p>
+          <p class="carousel__status"><span data-carousel-current>1</span> de <span data-carousel-total>3</span></p>
           <button type="button" class="carousel__btn" data-carousel-next aria-label="Foto siguiente"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
           <button type="button" class="carousel__btn carousel__toggle" data-carousel-toggle hidden aria-label="Pausar el avance automático"><svg class="icon-pause" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6" y="5" width="4" height="14"/><rect x="14" y="5" width="4" height="14"/></svg><svg class="icon-play" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 5v14l12-7z"/></svg></button>
         </div>
@@ -304,26 +311,36 @@
              assets/script.js. El recorte lo hace el CSS; el encuadre se ajusta con style="object-position:…" en el <img>. -->
         <div class="carousel carousel--place" data-carousel role="region" aria-roledescription="carrusel" aria-label="Fotos de Av. Rodrigo de Araya 2773">
         <ul class="carousel__track">
-          <li class="carousel__slide" role="group" aria-roledescription="foto" aria-label="1 de 4: Portón de entrada">
+          <li class="carousel__slide" role="group" aria-roledescription="foto" aria-label="1 de 6: Portón de entrada">
             <figure><picture><source srcset="assets/foto-porton.webp" type="image/webp"><img src="assets/foto-porton.jpg" alt="Portón de entrada de Vulcanización CS-Rojas, Av. Rodrigo de Araya 2773" width="1272" height="642" loading="lazy" decoding="async"></picture>
               <figcaption class="carousel__caption"><span class="carousel__caption-main">Portón de entrada</span></figcaption></figure>
           </li>
-          <li class="carousel__slide" role="group" aria-roledescription="foto" aria-label="2 de 4: Patio techado">
+          <!-- Ronda 8: portón abierto (foto nueva, patentes difuminadas); el portón cerrado sigue como foto 1. -->
+          <li class="carousel__slide" role="group" aria-roledescription="foto" aria-label="2 de 6: Portón abierto">
+            <figure><picture><source srcset="assets/foto-rodrigo-entrada-abierta-640.webp 640w, assets/foto-rodrigo-entrada-abierta.webp 960w" sizes="(max-width: 960px) 100vw, 50vw" type="image/webp"><img src="assets/foto-rodrigo-entrada-abierta.jpg" srcset="assets/foto-rodrigo-entrada-abierta-640.jpg 640w, assets/foto-rodrigo-entrada-abierta.jpg 960w" sizes="(max-width: 960px) 100vw, 50vw" alt="Portón amarillo abierto con el número 2773 y autos en el patio del taller, Av. Rodrigo de Araya 2773" width="960" height="720" loading="lazy" decoding="async"></picture>
+              <figcaption class="carousel__caption"><span class="carousel__caption-main">Portón abierto</span></figcaption></figure>
+          </li>
+          <li class="carousel__slide" role="group" aria-roledescription="foto" aria-label="3 de 6: Patio techado">
             <figure><picture><source srcset="assets/foto-rodrigo-patio.webp" type="image/webp"><img src="assets/foto-rodrigo-patio.jpg" alt="Patio techado del taller de Av. Rodrigo de Araya 2773, con neumáticos, llantas y autos estacionados" width="1296" height="972" loading="lazy" decoding="async" style="object-position:50% 60%"></picture>
               <figcaption class="carousel__caption"><span class="carousel__caption-main">Patio techado</span></figcaption></figure>
           </li>
-          <li class="carousel__slide" role="group" aria-roledescription="foto" aria-label="3 de 4: Zona de trabajo">
+          <li class="carousel__slide" role="group" aria-roledescription="foto" aria-label="4 de 6: Zona de trabajo">
             <figure><picture><source srcset="assets/foto-rodrigo-interior.webp" type="image/webp"><img src="assets/foto-rodrigo-interior.jpg" alt="Zona de trabajo del taller de Av. Rodrigo de Araya 2773: neumáticos apilados, oficina, banco de trabajo y máquina desmontadora" width="1400" height="1050" loading="lazy" decoding="async"></picture>
               <figcaption class="carousel__caption"><span class="carousel__caption-main">Zona de trabajo</span></figcaption></figure>
           </li>
-          <li class="carousel__slide" role="group" aria-roledescription="foto" aria-label="4 de 4: Neumáticos en stock">
+          <!-- Ronda 8: foto nueva del jefe; la cara del trabajador está difuminada. -->
+          <li class="carousel__slide" role="group" aria-roledescription="foto" aria-label="5 de 6: Máquina desmontadora">
+            <figure><picture><source srcset="assets/foto-rodrigo-desmontadora-800.webp 800w, assets/foto-rodrigo-desmontadora.webp 1280w" sizes="(max-width: 960px) 100vw, 50vw" type="image/webp"><img src="assets/foto-rodrigo-desmontadora.jpg" srcset="assets/foto-rodrigo-desmontadora-800.jpg 800w, assets/foto-rodrigo-desmontadora.jpg 1280w" sizes="(max-width: 960px) 100vw, 50vw" alt="Integrante del equipo trabajando una llanta en la máquina desmontadora, junto al compresor de aire, en Av. Rodrigo de Araya 2773" width="1280" height="960" loading="lazy" decoding="async"></picture>
+              <figcaption class="carousel__caption"><span class="carousel__caption-main">Máquina desmontadora</span></figcaption></figure>
+          </li>
+          <li class="carousel__slide" role="group" aria-roledescription="foto" aria-label="6 de 6: Neumáticos en stock">
             <figure><picture><source srcset="assets/foto-stock-neumaticos.webp" type="image/webp"><img src="assets/foto-stock-neumaticos.jpg" alt="Stock de neumáticos en Vulcanización CS-Rojas" width="1260" height="570" loading="lazy" decoding="async"></picture>
               <figcaption class="carousel__caption"><span class="carousel__caption-main">Neumáticos en stock</span></figcaption></figure>
           </li>
         </ul>
         <div class="carousel__controls" hidden>
           <button type="button" class="carousel__btn" data-carousel-prev aria-label="Foto anterior"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
-          <p class="carousel__status"><span data-carousel-current>1</span> de <span data-carousel-total>4</span></p>
+          <p class="carousel__status"><span data-carousel-current>1</span> de <span data-carousel-total>6</span></p>
           <button type="button" class="carousel__btn" data-carousel-next aria-label="Foto siguiente"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
         </div>
         </div>

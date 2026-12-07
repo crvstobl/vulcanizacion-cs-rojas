@@ -519,6 +519,10 @@
   /* --- Nosotros: los cuatro pasos como recorrido --- */
   .process__inner{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:clamp(2rem,6vw,5rem);align-items:start;}
   .process__intro h2{margin-bottom:0;}
+  /* Ronda 8: foto reubicada en "Cómo trabajamos" (nosotros.html), bajo el título; mismo estilo que la foto de Nosotros. */
+  .process__photo{margin:1.75rem 0 0;}
+  .process__photo img{width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;display:block;border-radius:2px;}
+  .process__photo figcaption{color:var(--steel-muted);margin-top:.7rem;font-family:var(--font-body);font-size:.85rem;}
   .steps.route{display:grid;grid-template-columns:minmax(0,1fr);gap:0;}
   .route__stop{position:relative;padding:0 0 2.1rem 4.25rem;border-top:0;min-height:3.5rem;}
   .route__stop:last-child{padding-bottom:0;}
