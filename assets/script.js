@@ -86,8 +86,8 @@ function showSelection(branch) {
   shortcuts.forEach(link => {
     const channel = link.dataset.branchAction;
     const isChat = channel === 'whatsapp';
-    // WhatsApp: SIEMPRE se muestra el menú para elegir ubicación (el botón flotante ya no envía directo a la
-    // última elegida). Llamar sí recuerda la ubicación elegida.
+    // WhatsApp: siempre se muestra el menú para elegir ubicación.
+    // Llamar sí recuerda la ubicación elegida.
     const direct = Boolean(branch) && !isChat;
     const verb = 'Llamar a ';
     link.href = direct ? branch[channel] : 'index.html#sucursales';
@@ -370,7 +370,7 @@ if ('IntersectionObserver' in window && !window.matchMedia('(prefers-reduced-mot
 const yearElement = document.getElementById('year');
 if (yearElement) yearElement.textContent = new Date().getFullYear();
 
-// ---------- Carruseles (dic 2026) ----------
+// ---------- Carruseles ----------
 // Portada (entradas de las dos direcciones) e Inicio > ubicaciones (un carrusel por dirección, cada uno con sus fotos).
 // Sin JavaScript, la tira de fotos igual se puede deslizar (scroll-snap en CSS). Con JavaScript se agregan:
 // botones Anterior/Siguiente, indicador "1 de N", flechas del teclado y, solo si el carrusel tiene data-autoplay,

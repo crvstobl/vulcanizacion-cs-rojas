@@ -7,12 +7,15 @@
 <title>Contacto de Vulcanización CS-Rojas en Macul</title>
 <meta name="description" content="Contáctanos: teléfono, WhatsApp, correo y formulario de contacto de Vulcanización CS-Rojas, taller de neumáticos en Santiago.">
 <!-- ===== DOMINIO PENDIENTE (buscar "{{DOMINIO}}" en todo el proyecto) =====
-     Al tener el dominio definitivo: reemplazar {{DOMINIO}} por el dominio (sin https://), sacar estas 4 etiquetas
-     del comentario y crear la imagen para compartir de 1200×630 (reemplaza {{IMAGEN-COMPARTIR}}).
+     Al tener el dominio definitivo: reemplazar {{DOMINIO}} por el dominio (sin https://) y sacar estas etiquetas
+     del comentario. La imagen para compartir es assets/imagen-compartir.jpg (1200×630).
 <link rel="canonical" href="https://{{DOMINIO}}/contacto.html">
 <meta property="og:url" content="https://{{DOMINIO}}/contacto.html">
-<meta property="og:image" content="https://{{DOMINIO}}/assets/{{IMAGEN-COMPARTIR}}">
-<meta name="twitter:image" content="https://{{DOMINIO}}/assets/{{IMAGEN-COMPARTIR}}">
+<meta property="og:image" content="https://{{DOMINIO}}/assets/imagen-compartir.jpg">
+<meta name="twitter:image" content="https://{{DOMINIO}}/assets/imagen-compartir.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Vulcanización CS-Rojas, taller de neumáticos en Macul: Av. Rodrigo de Araya 2773 y Obispo Arturo Espinoza Campos 3296">
      Datos estructurados (JSON-LD, más abajo): agregar "url": "https://{{DOMINIO}}/", "logo" e "image" con URL
      absoluta en el bloque principal. "geo" de cada dirección usa los pines ya anotados en index.html.
      ===== -->
@@ -154,7 +157,8 @@
         <dl class="info-list">
           <!-- Un solo título "Macul" y debajo una tarjeta por dirección, cada una con SU foto, SU teléfono y SU "Cómo llegar"
                (no intercambiar). Para cambiar la foto de una dirección, reemplazar solo el <picture> de su tarjeta; el recorte
-               lo hace el CSS (.place-card__photo) y se puede ajustar el encuadre con style="object-position:…". -->
+               lo hace el CSS (.place-card__photo) y se puede ajustar el encuadre con style="object-position:…".
+               Los dos "Cómo llegar" se abren en una pestaña nueva. -->
           <div>
             <dt>Macul</dt>
             <dd class="place-cards">
@@ -173,7 +177,7 @@
                   <p class="place-card__name">Obispo Arturo Espinoza Campos 3296</p>
                   <p class="place-card__hint">Letrero CS-Rojas</p>
                   <a class="place-card__phone" href="tel:+56950518319" data-call-branch="obispo-arturo-espinoza-campos-3296">+56 9 5051 8319</a>
-                  <a class="btn btn--primary place-card__route" href="https://www.google.com/maps/dir/?api=1&amp;destination=-33.4847051%2C-70.6046254&amp;travelmode=driving" aria-label="Cómo llegar a Obispo Arturo Espinoza Campos 3296"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m10.6 2.9-7.7 7.7a2 2 0 0 0 0 2.8l7.7 7.7a2 2 0 0 0 2.8 0l7.7-7.7a2 2 0 0 0 0-2.8l-7.7-7.7a2 2 0 0 0-2.8 0Z"/><path d="M8 15v-3a2 2 0 0 1 2-2h6m-3-3 3 3-3 3"/></svg>Cómo llegar</a>
+                  <a class="btn btn--primary place-card__route" href="https://www.google.com/maps/dir/?api=1&amp;destination=-33.4847051%2C-70.6046254&amp;travelmode=driving" target="_blank" rel="noopener" aria-label="Cómo llegar a Obispo Arturo Espinoza Campos 3296"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m10.6 2.9-7.7 7.7a2 2 0 0 0 0 2.8l7.7 7.7a2 2 0 0 0 2.8 0l7.7-7.7a2 2 0 0 0 0-2.8l-7.7-7.7a2 2 0 0 0-2.8 0Z"/><path d="M8 15v-3a2 2 0 0 1 2-2h6m-3-3 3 3-3 3"/></svg>Cómo llegar</a>
                 </div>
               </article>
             </dd>
