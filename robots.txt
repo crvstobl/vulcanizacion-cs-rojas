@@ -1,5 +1,4 @@
 User-agent: *
 Allow: /
 
-# DOMINIO PENDIENTE: al tener el dominio definitivo, quitar el "#" de la línea siguiente y reemplazar {{DOMINIO}}.
-# Sitemap: https://{{DOMINIO}}/sitemap.xml
+Sitemap: https://www.vulcanizacion-csrojas.cl/sitemap.xml
