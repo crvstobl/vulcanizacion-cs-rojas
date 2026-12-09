@@ -6,7 +6,6 @@
 <meta name="theme-color" content="#171513">
 <title>Vulcanización CS-Rojas | Neumáticos en Macul</title>
 <meta name="description" content="Vulcanización CS-Rojas: reparación de pinchazos, cambio de neumáticos y venta de neumáticos nuevos y usados en Macul. Escríbenos por WhatsApp o pasa por el taller.">
-<!-- Dirección oficial del sitio y vista previa al compartir el enlace (imagen de 1200×630). -->
 <link rel="canonical" href="https://www.vulcanizacion-csrojas.cl/">
 <meta property="og:url" content="https://www.vulcanizacion-csrojas.cl/">
 <meta property="og:image" content="https://www.vulcanizacion-csrojas.cl/assets/imagen-compartir.jpg">
@@ -22,16 +21,10 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Vulcanización CS-Rojas — Taller de Neumáticos en Macul">
 <meta name="twitter:description" content="Reparación de pinchazos, cambio y venta de neumáticos nuevos y usados. Dos sucursales en Macul, Santiago.">
-<!-- Iconos: el "?v=3" obliga a los navegadores a recargar el ícono guardado en caché. Si se cambia el ícono, subir el número.
-     El favicon es transparente (sin fondo); el ícono de Apple lleva fondo porque iOS no admite transparencia. -->
 <link rel="icon" type="image/x-icon" sizes="16x16 32x32 48x48" href="favicon.ico?v=3">
 <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32x32.png?v=3">
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png?v=2">
 <link rel="stylesheet" href="assets/styles.css">
-<!-- Datos estructurados: las dos ubicaciones están en Macul y se identifican por su dirección.
-     "identifier" es el id interno único de cada ubicación (lo usa assets/script.js para el selector, los paneles
-     y la memoria de sesión). No es texto público y no debe repetirse ni cambiarse entre ubicaciones.
-     Cada teléfono/WhatsApp va con su dirección; no intercambiar. -->
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -170,12 +163,7 @@
         <p class="eyebrow">Vulcanización · Macul</p>
         <h1>¡Se pinchó!<br><span>Nosotros lo arreglamos.</span></h1>
         <p class="hero__sub">Reparación de pinchazos, cambio de neumáticos y venta de neumáticos nuevos y usados.</p>
-        <!-- Horario general: aparece una sola vez en Inicio, aquí. El estado de cada dirección ("Cerrado · abre…")
-             lo escribe assets/script.js en los paneles del selector. -->
         <p class="hours-line"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></svg><span class="hours-line__label">Horario</span> <span class="hours-line__time">Lun a Vie 9:00–19:00 · Sáb 9:00–15:00</span></p>
-        <!-- Selector de ubicación: botones y paneles los activa assets/script.js (data-select-branch / data-branch-panel).
-             No publicar puntajes ni conteos de reseñas: solo el enlace "Ver reseñas en Google Maps" de cada dirección.
-             "Cómo llegar" va primero: se prioriza que los clientes visiten el taller. -->
           <div class="branch-picker" id="sucursales" aria-labelledby="elige-sucursal">
           <h2 id="elige-sucursal">Elige tu sucursal</h2>
           <div class="branch-switch" role="group" aria-labelledby="elige-sucursal" hidden>
@@ -224,11 +212,6 @@
           </section>
         </div>
       </div>
-      <!-- Carrusel de entradas (cada foto indica su dirección). La foto del portón amarillo cerrado (foto-porton) va primera.
-           Al elegir una dirección en el selector se muestra la PRIMERA foto de esa dirección. Comportamiento en assets/script.js
-           ("Carruseles"): botones, "1 de 2", flechas del teclado, avance lento (9 s) con botón de pausa; se detiene con el cursor
-           o el foco y no avanza con prefers-reduced-motion. Al elegir una dirección en el selector muestra su entrada.
-           Sin JavaScript la tira se desliza con el dedo o el scroll. -->
       <div class="hero__visual carousel carousel--hero" data-carousel data-autoplay="9000" role="region" aria-roledescription="carrusel" aria-label="Entradas de los talleres">
         <ul class="carousel__track">
           <li class="carousel__slide" role="group" aria-roledescription="foto" aria-label="1 de 3: Av. Rodrigo de Araya 2773" data-branch="rodrigo-de-araya-2773">
@@ -254,7 +237,6 @@
     </div>
   </section>
 
-  <!-- Franja de servicios: decorativa (aria-hidden), los servicios se describen en la sección siguiente. -->
   <div class="service-band" aria-hidden="true">
     <ul class="service-band__list">
       <li>Parchado de pinchazos</li><li>Cambio de neumáticos</li><li>Rotación</li><li>Venta de neumáticos nuevos y usados</li>
@@ -313,11 +295,6 @@
 
   <div class="tread-divider" aria-hidden="true"></div>
 
-  <!-- Google Maps (fichas oficiales de cada taller): todos los enlaces de cada ubicación (Cómo llegar, Abrir en Google Maps,
-       reseñas y JSON-LD sameAs) usan su ficha exacta. Cómo llegar va al pin de la ficha:
-       Av. Rodrigo de Araya 2773 -> -33.4740797,-70.603206 | Obispo Arturo Espinoza Campos 3296 -> -33.4847051,-70.6046254.
-       No reutilizar el pin de una ubicación para la otra ni buscar por dirección o comuna.
-       Todos los "Cómo llegar" se abren en una pestaña nueva. -->
   <section class="section location">
     <div class="section__inner">
       <p class="eyebrow">Dónde estamos</p>
@@ -325,10 +302,6 @@
 
       <div class="branch">
         <h3>Av. Rodrigo de Araya 2773, Macul</h3>
-        <!-- Carrusel de esta dirección: solo fotos de Av. Rodrigo de Araya 2773. Sin avance automático.
-             Fotos: cada <li class="carousel__slide"> es una foto. Para cambiar una, reemplazar su <picture> y su alt; para
-             agregar otra, copiar un <li> completo. El total ("1 de N") y la etiqueta de cada foto los calcula
-             assets/script.js. El recorte lo hace el CSS; el encuadre se ajusta con style="object-position:…" en el <img>. -->
         <div class="carousel carousel--place" data-carousel role="region" aria-roledescription="carrusel" aria-label="Fotos de Av. Rodrigo de Araya 2773">
         <ul class="carousel__track">
           <li class="carousel__slide" role="group" aria-roledescription="foto" aria-label="1 de 7: Portón de entrada">
@@ -388,7 +361,6 @@
 
       <div class="branch">
         <h3>Obispo Arturo Espinoza Campos 3296, Macul</h3>
-        <!-- Carrusel de esta dirección: solo fotos de Obispo Arturo Espinoza Campos 3296. Sin avance automático. -->
         <div class="carousel carousel--place" data-carousel role="region" aria-roledescription="carrusel" aria-label="Fotos de Obispo Arturo Espinoza Campos 3296">
         <ul class="carousel__track">
           <li class="carousel__slide" role="group" aria-roledescription="foto" aria-label="1 de 4: Entrada con el letrero">

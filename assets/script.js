@@ -26,7 +26,6 @@ if (navToggle && navLinks && navClose) {
     if (event.key === 'Escape') {
       setMenuOpen(false, true);
     } else if (event.key === 'Tab') {
-      // Mantiene el foco dentro del menú mientras está abierto.
       const items = [...navLinks.querySelectorAll('a[href], button')];
       const first = items[0];
       const last = items[items.length - 1];
@@ -34,7 +33,6 @@ if (navToggle && navLinks && navClose) {
       else if (!event.shiftKey && document.activeElement === last) { event.preventDefault(); first.focus(); }
     }
   });
-  // Si se agranda la ventana con el menú abierto, se libera el scroll.
   menuMedia.addEventListener?.('change', event => { if (!event.matches) setMenuOpen(false); });
 }
 
@@ -44,10 +42,7 @@ try {
 } catch {
   shop = {};
 }
-// Ubicaciones: salen del JSON-LD de cada página. Ambas están en Macul, por eso el id interno NO puede salir de
-// addressLocality (se repetiría). Se usa "identifier" (único por dirección) y el nombre visible es la dirección.
 const branches = (shop.department || []).map(department => {
-  // El id interno sale de "identifier" (único por dirección); el nombre visible es la dirección.
   const name = department.address.streetAddress;
   const place = name + ', ' + department.address.addressLocality;
   const phone = department.telephone;
@@ -86,8 +81,6 @@ function showSelection(branch) {
   shortcuts.forEach(link => {
     const channel = link.dataset.branchAction;
     const isChat = channel === 'whatsapp';
-    // WhatsApp: siempre se muestra el menú para elegir ubicación.
-    // Llamar sí recuerda la ubicación elegida.
     const direct = Boolean(branch) && !isChat;
     const verb = 'Llamar a ';
     link.href = direct ? branch[channel] : 'index.html#sucursales';
@@ -105,7 +98,6 @@ function chooseBranch(id) {
     if (branch) sessionStorage.setItem(storageKey, branch.id);
     else sessionStorage.removeItem(storageKey);
   } catch {
-    // La elección sigue funcionando en esta página si el navegador bloquea el almacenamiento.
   }
   showSelection(branch);
   updateStatus();
@@ -163,9 +155,7 @@ if (typeof branchDialog.showModal === 'function') {
   shortcuts.forEach(shortcut => shortcut.addEventListener('click', event => {
     const channel = shortcut.dataset.branchAction;
     const isChat = channel === 'whatsapp';
-    // Sin datos de ubicaciones en la página (ej. 404.html) no hay menú: el enlace lleva a index.html#sucursales.
     if (!branches.length) return;
-    // WhatsApp siempre abre el menú; llamar solo si todavía no hay una ubicación elegida.
     if ((selected && !isChat) || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
     event.preventDefault();
     heading.textContent = isChat ? '¿A qué sucursal de Macul quieres escribir?' : '¿A qué sucursal de Macul quieres llamar?';
@@ -340,7 +330,6 @@ refreshStatus();
 function guardCall(event) {
   const link = event.target.closest('[data-call-branch], [data-branch-action="phone"]');
   if (!link) return;
-  // Revisa también al pulsar, por si la pestaña estuvo suspendida al cerrar el taller.
   updateStatus();
   if (link.getAttribute('aria-disabled') === 'true') {
     event.preventDefault();
@@ -370,12 +359,6 @@ if ('IntersectionObserver' in window && !window.matchMedia('(prefers-reduced-mot
 const yearElement = document.getElementById('year');
 if (yearElement) yearElement.textContent = new Date().getFullYear();
 
-// ---------- Carruseles ----------
-// Portada (entradas de las dos direcciones) e Inicio > ubicaciones (un carrusel por dirección, cada uno con sus fotos).
-// Sin JavaScript, la tira de fotos igual se puede deslizar (scroll-snap en CSS). Con JavaScript se agregan:
-// botones Anterior/Siguiente, indicador "1 de N", flechas del teclado y, solo si el carrusel tiene data-autoplay,
-// avance lento con botón de pausa. El avance se detiene con el cursor encima, con el foco dentro, con la pestaña oculta
-// y no existe con prefers-reduced-motion. No cambia ningún enlace, teléfono ni dato de las ubicaciones.
 const carouselReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
 const carousels = [];
 
@@ -396,8 +379,6 @@ document.querySelectorAll('[data-carousel]').forEach(root => {
   let hovering = false;
   let focused = false;
 
-  // El total y la etiqueta de cada foto salen de las fotos presentes: al agregar o quitar un <li> no hay que
-  // corregir números a mano.
   if (totalLabel) totalLabel.textContent = String(slides.length);
   slides.forEach((slide, i) => {
     const caption = slide.querySelector('.carousel__caption-main')?.textContent.trim();
@@ -405,7 +386,7 @@ document.querySelectorAll('[data-carousel]').forEach(root => {
   });
   root.classList.add('is-ready');
   controls.hidden = false;
-  track.tabIndex = -1; // la tira no es una parada extra del tabulador; se maneja con los botones
+  track.tabIndex = -1;
   status.setAttribute('aria-live', 'polite');
   status.setAttribute('aria-atomic', 'true');
 
@@ -423,7 +404,6 @@ document.querySelectorAll('[data-carousel]').forEach(root => {
     render();
   }
 
-  // Si la persona desliza con el dedo, el indicador sigue a la foto visible.
   let scrollTimer = null;
   track.addEventListener('scroll', () => {
     window.clearTimeout(scrollTimer);
@@ -441,13 +421,11 @@ document.querySelectorAll('[data-carousel]').forEach(root => {
     else if (event.key === 'ArrowRight') { event.preventDefault(); goTo(index + 1); }
   });
 
-  // ---- Avance automático (solo portada) ----
   const canAutoplay = () => delay > 0 && !carouselReducedMotion.matches;
   function updateTimer() {
     const run = canAutoplay() && !userPaused && !hovering && !focused && !document.hidden;
     if (run && !timer) timer = window.setInterval(() => goTo(index + 1), delay);
     if (!run && timer) { window.clearInterval(timer); timer = null; }
-    // Mientras avanza solo, no se anuncia cada cambio a los lectores de pantalla.
     status.setAttribute('aria-live', run ? 'off' : 'polite');
     if (toggle) {
       toggle.hidden = !canAutoplay();
@@ -468,7 +446,6 @@ document.querySelectorAll('[data-carousel]').forEach(root => {
   updateTimer();
 });
 
-// Portada: al elegir una dirección en el selector, el carrusel muestra la entrada de esa dirección y deja de avanzar solo.
 function showBranchEntrance(id, instant) {
   carousels.forEach(carousel => {
     const target = carousel.slides.findIndex(slide => slide.dataset.branch === id);
